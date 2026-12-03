@@ -12,5 +12,8 @@ mp=open('map.svg.html').read()
 m=json.load(open('map.json')); L=m['cent']['Limeira']
 t=t.replace('{{LOGO}}',logo).replace('{{MAP}}',mp).replace('{{TAGX}}',f"{L[0]/m['W']*100:.1f}").replace('{{TAGY}}',f"{L[1]/m['H']*100:.1f}")
 t=bust(t); open('index.html','w').write(t); print(len(t))
+b=open('src/bancario.template.html').read()
+b=b.replace('{{LOGO}}',logo).replace('{{MAP}}',mp).replace('{{TAGX}}',f"{L[0]/m['W']*100:.1f}").replace('{{TAGY}}',f"{L[1]/m['H']*100:.1f}")
+b=bust(b); open('bancario.html','w').write(b); print('bancario',len(b))
 r=open('src/redirect.template.html').read().replace('{{LOGO}}',logo)
 r=bust(r); open('redirect.html','w').write(r); print('redirect',len(r))

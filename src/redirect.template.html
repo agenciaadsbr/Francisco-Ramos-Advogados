@@ -77,10 +77,11 @@ footer{padding:18px 24px;font-size:12px;color:#7F8995;text-align:center}
 <footer>© 2026 Francisco Ramos Advogados · Limeira/SP</footer>
 <script>
 (function(){
-  var NUM='5519974074960', nome='';
-  try{ nome=sessionStorage.getItem('fr_nome')||''; }catch(e){}
+  var NUM='5519974074960', nome='', area='';
+  try{ nome=sessionStorage.getItem('fr_nome')||''; area=sessionStorage.getItem('fr_area')||''; }catch(e){}
+  if(area!=='Direito Bancário') area='Direito Criminal';
   if(nome){ var h=document.getElementById('t'); h.textContent=''; h.appendChild(document.createTextNode('Obrigado, '+nome+'. ')); var em=document.createElement('em'); em.textContent='Recebemos'; h.appendChild(em); h.appendChild(document.createTextNode(' seus dados.')); }
-  var MSG='Olá! '+(nome?'Meu nome é '+nome+'. ':'')+'Vim pela Landing Page de Direito Criminal da Francisco Ramos Advogados e gostaria de orientação.';
+  var MSG='Olá! '+(nome?'Meu nome é '+nome+'. ':'')+'Vim pela Landing Page de '+area+' da Francisco Ramos Advogados e gostaria de orientação.';
   var WA='https://wa.me/'+NUM+'?text='+encodeURIComponent(MSG);
   document.getElementById('wa').href=WA; document.getElementById('wa2').href=WA;
   window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'lead_thankyou'});

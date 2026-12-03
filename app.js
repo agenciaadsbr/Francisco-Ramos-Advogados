@@ -1,9 +1,10 @@
-/* Francisco Ramos Advogados · LP Direito Criminal · ADS BR */
+/* Francisco Ramos Advogados · LPs (Criminal / Bancário) · ADS BR */
 (function () {
   'use strict';
   var SB_URL = 'https://qxhnjzyhtllmtdrcyygi.supabase.co';
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4aG5qenlodGxsbXRkcmN5eWdpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyMzczNjgsImV4cCI6MjA5NzgxMzM2OH0.DWf4I_x9F--H7ZZHUt_n4V3B__Nlsf1jNZdUV0vNBLU';
-  var SITE = 'francisco-ramos-criminal';
+  var SITE = document.body.dataset.site || 'francisco-ramos-criminal';
+  var AREA = document.body.dataset.area || 'Direito Criminal';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -30,7 +31,7 @@
     return o;
   }
   var ORIGEM = origem();
-  var SERVICO = 'Direito Criminal';
+  var SERVICO = AREA;
   insert('lp_visits', { site: SITE, referrer: document.referrer || null, path: (location.pathname + location.search).slice(0, 500) }).catch(function () {});
 
   /* ---------- Header / menu ---------- */
@@ -43,7 +44,7 @@
   /* CTA → formulário (registra a área de origem) */
   $$('a[href="#contato"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (a.dataset.servico) SERVICO = 'Direito Criminal · ' + a.dataset.servico;
+      if (a.dataset.servico) SERVICO = AREA + ' · ' + a.dataset.servico;
       setTimeout(function () { var n = $('#f-nome'); if (n) n.focus({ preventScroll: true }); }, 700);
     });
   });
@@ -179,7 +180,7 @@
     var attempt = function () { return Promise.race([insert('lp_leads', row), new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 12000); })]).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); }); };
     attempt().catch(function () { return new Promise(function (r) { setTimeout(r, 900); }).then(attempt); })
       .then(function () {
-        try { sessionStorage.setItem('fr_nome', n.split(' ')[0]); } catch (e) {}
+        try { sessionStorage.setItem('fr_nome', n.split(' ')[0]); sessionStorage.setItem('fr_area', AREA); } catch (e) {}
         msg.className = 'msg ok-box'; msg.textContent = 'Recebemos seus dados. Direcionando para o WhatsApp...'; btnT.textContent = 'Enviado';
         window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'lead_submit', servico: SERVICO });
         location.href = '/redirect' + location.search;

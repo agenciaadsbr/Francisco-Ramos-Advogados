@@ -121,6 +121,7 @@ td.num,th.num{text-align:right}
   var SITES = C.sites || [C.site];
   var USERS = { admin: 'admin@' + C.site + '.adsbr.internal' };
   var CLIENTE = C.cliente || 'Francisco Ramos Advogados';
+  var LBL = function (k) { return (C.labels && C.labels[k]) || k; };
   var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, { auth: { persistSession: true, storageKey: 'lp-dash-' + C.site } });
   var chart = null;
   var $ = function (id) { return document.getElementById(id); };
@@ -233,7 +234,7 @@ td.num,th.num{text-align:right}
     if (!keys.length) emptyRow(tlp, 4, 'Nenhum dado encontrado');
     keys.forEach(function (k) {
       var tr = document.createElement('tr');
-      cell(tr, k); cell(tr, by[k].v, 'num'); cell(tr, by[k].l, 'num');
+      cell(tr, LBL(k)); cell(tr, by[k].v, 'num'); cell(tr, by[k].l, 'num');
       cell(tr, pct(by[k].l, by[k].v).toFixed(1).replace('.', ',') + '%', 'num');
       tlp.appendChild(tr);
     });
@@ -245,7 +246,7 @@ td.num,th.num{text-align:right}
       var tr = document.createElement('tr');
       cell(tr, x.nome || '—');
       cell(tr, fmtPhone(x.whatsapp));
-      cell(tr, x.site);
+      cell(tr, LBL(x.site));
       cell(tr, [x.origem, x.servico].filter(Boolean).join(' · ') || '—');
       cell(tr, brDate(x.created_at));
       var td = cell(tr, '');
